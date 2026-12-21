@@ -2,16 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Night Archivist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Archivist</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <main id="app" aria-label="The Night Archivist escape room">
-  <div id="room" role="application" aria-label="Archive room"></div>
-  <div id="panel" aria-live="polite"></div>
-  <div id="inventory" aria-label="Inventory"></div>
-  <div id="message" aria-live="polite">The Night Archivist is loading…</div>
+  <header class="hud">
+    <div class="brand"><span class="sigil">✦</span><span>THE NIGHT ARCHIVIST</span></div>
+    <div id="objective" class="objective">Objective: Read the painting and set the clock.</div>
+    <div id="timer" class="timer">00:00</div>
+  </header>
+  <section id="room" role="application" aria-label="Archive room"></section>
+  <section id="panel" aria-live="polite"></section>
+  <section id="inventory" aria-label="Inventory"></section>
+  <div id="message" aria-live="polite">The archive holds its breath. Find the first lock.</div>
+  <div id="hint" class="hint" aria-live="polite"></div>
 </main>
 <script type="module" src="src/main.js"></script>
 </body>
