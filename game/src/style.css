@@ -1,0 +1,4 @@
+/* Placeholder styles; replaced by the full game's stylesheet during the build. */
+body { margin: 0; background: #10131f; color: #f3e9d2; font-family: Georgia, serif; }
+#app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+#message { margin-top: 12px; }
