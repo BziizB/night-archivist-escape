@@ -1,3 +1,4 @@
+// Owns the game state shape, timer helpers, and lock progression order.
 export const CLOCK_ANSWER = { hour: 11, minute: 47 };
 export const SAFE_ANSWER = '3142';
 export const MOON_ANSWER = ['crescent', 'full', 'new', 'half'];

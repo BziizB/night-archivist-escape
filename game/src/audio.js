@@ -1,3 +1,4 @@
+// Owns synthesized WebAudio effects and sound mute state.
 let context;
 let muted = false;
 export function setMuted(v) { muted = !!v; }

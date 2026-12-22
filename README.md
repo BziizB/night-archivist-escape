@@ -31,7 +31,7 @@ To produce the submission dossier:
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Sound is synthesized with WebAudio (no audio files). All art is hand-drawn SVG in the game's own source under `game/src/`.
+Sound is synthesized with WebAudio (no audio files). The room is a perspective, moonlit archive with hand-drawn SVG architecture, layered props, animated light, and inspectable flavor details. All art is drawn in the game's own source under `game/src/`.
 
 ## License
 

@@ -1,3 +1,4 @@
+// Owns game orchestration, user input, HUD updates, and escape completion.
 import { createGameState, beginTimer, elapsedSeconds, activeLock, resetGame, totalAttempts, formatClock } from './state.js';
 import { checkClockTime, checkSafeCode, checkMoonOrder, moonNext } from './puzzles.js';
 import { addItem, hasItem, renderInventory, selectItem, itemLabel, slotItemId } from './inventory.js';
@@ -24,7 +25,7 @@ function say(text, kind = '') {
   message.classList.remove('message-pop'); void message.offsetWidth; message.classList.add('message-pop');
 }
 function renderHud() {
-  const capsule = (n, label, open, active) => `<span class="lock-capsule${open ? ' open' : ''}${active ? ' active' : ''}">LOCK ${n} · ${label} <b>${open ? '✓' : '●'}</b></span>`;
+  const capsule = (n, label, open, active) => `<span class="lock-capsule${open ? ' open' : ''}${active ? ' active' : ''}">LOCK ${n} · ${label} <b>${open ? '✓' : '🔒'}</b></span>`;
   const active = activeLock(state);
   lockProgress.innerHTML = capsule(1, 'CLOCK', state.lock1, active === 'clock') + capsule(2, 'SAFE', state.lock2, active === 'safe') + capsule(3, 'DOOR', state.lock3, active === 'door');
   counters.innerHTML = `<span>ATTEMPTS <b>${totalAttempts(state)}</b></span><span>HINTS <b>${state.hintsUsed}</b></span><span>BOOKS READ <b>${state.readBooks.length}/4</b></span>`;
@@ -96,6 +97,14 @@ function handleAction(event) {
     playClick(); openPanel(state, action, panel, { close: closeCurrentPanel, action: handleAction }); return;
   }
   if (action === 'desk') { playClick(); say('A pool of amber light. The old archive note mentions books that watch the moon.'); return; }
+  const flavor = {
+    'inspect-globe': 'The globe has a small note: “The world is mostly water, and the archive mostly dust.”',
+    'inspect-cat': 'The cat has claimed the warmest page in the room. Its tail keeps better time than the clock.',
+    'inspect-teacup': 'The tea is cold. Someone has been waiting for the moon to turn.',
+    'inspect-catalog': 'Every drawer is alphabetized. The “Escape” card is conspicuously misfiled under M.',
+    'inspect-certificate': 'A certificate for “Excellence in Quiet Filing.” The ink is still faintly proud.'
+  };
+  if (flavor[action]) { playClick(); say(flavor[action]); return; }
   if (action === 'collect') return collect(el.dataset.collect);
   if (action === 'book') {
     state.bookTitle = el.dataset.book;

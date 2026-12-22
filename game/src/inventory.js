@@ -1,3 +1,4 @@
+// Owns collectible item definitions, selection, and inventory rendering.
 const ITEMS = {
   'brass-key': { icon: '🗝', label: 'Brass key', hint: 'A warm brass key for the first door lock.' },
   note: { icon: '✎', label: 'Archive note', hint: 'A riddle about the books that watch the moon.' },

@@ -1,3 +1,4 @@
+// Owns the visual and interactive rendering of puzzle and clue panels.
 import { formatMoon } from './puzzles.js';
 import { hintTierOf, hintTextOf } from './hints.js';
 import { hasItem } from './inventory.js';

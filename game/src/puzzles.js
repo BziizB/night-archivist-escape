@@ -1,3 +1,4 @@
+// Owns puzzle answers and validation for the clock, safe, and moon locks.
 import { CLOCK_ANSWER, SAFE_ANSWER, MOON_ANSWER } from './state.js';
 
 export function checkClockTime(hour, minute) {

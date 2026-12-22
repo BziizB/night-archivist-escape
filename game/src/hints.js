@@ -1,3 +1,4 @@
+// Owns progressive hint tiers, timing, and wrong-attempt tracking.
 import { activeLock } from './state.js';
 const HINTS = {
   clock: [
