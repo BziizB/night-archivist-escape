@@ -12,8 +12,18 @@
   <header class="hud">
     <div class="brand"><span class="sigil">✦</span><span>THE NIGHT ARCHIVIST</span></div>
     <div id="objective" class="objective">Objective: Read the painting and set the clock.</div>
-    <div id="timer" class="timer">00:00</div>
+    <div class="hud-controls">
+      <button id="hint-button" class="hud-button" type="button" title="Reveal the next hint tier (H)">HINT</button>
+      <button id="sound-button" class="hud-button" type="button" title="Toggle sound (M)">SOUND ON</button>
+      <button id="reset-button" class="hud-button" type="button" title="Restart the room (R)">RESET</button>
+      <div id="timer" class="timer">00:00</div>
+    </div>
   </header>
+  <div class="status-bar">
+    <div id="lock-progress" class="lock-progress" aria-label="Lock progress"></div>
+    <div id="counters" class="counters" aria-label="Attempts and hints"></div>
+    <div class="shortcuts">Keys: Arrows adjust · 0–9 safe code · 1–4 select item · H hint · M sound · R reset · Esc close</div>
+  </div>
   <section id="room" role="application" aria-label="Archive room"></section>
   <section id="panel" aria-live="polite"></section>
   <section id="inventory" aria-label="Inventory"></section>

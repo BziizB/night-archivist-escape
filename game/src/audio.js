@@ -1,10 +1,14 @@
 let context;
+let muted = false;
+export function setMuted(v) { muted = !!v; }
+export function isMuted() { return muted; }
 function getContext() {
   if (!context) context = new (window.AudioContext || window.webkitAudioContext)();
   if (context.state === 'suspended') context.resume();
   return context;
 }
 function tone(freq, duration, type = 'sine', gain = 0.04, endFreq = freq) {
+  if (muted) return;
   try {
     const ctx = getContext();
     const osc = ctx.createOscillator();

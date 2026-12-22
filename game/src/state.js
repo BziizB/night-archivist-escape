@@ -23,7 +23,11 @@ export function createGameState() {
     attempts: { clock: 0, safe: 0, door: 0 },
     progressAt: { clock: 0, safe: 0, door: 0 },
     hintTier: { clock: 0, safe: 0, door: 0 },
-    bookTitle: ''
+    hintRevealed: { clock: 0, safe: 0, door: 0 },
+    bookTitle: '',
+    readBooks: [],
+    soundOn: true,
+    lastError: null
   };
 }
 
@@ -43,4 +47,13 @@ export function activeLock(state) {
   if (!state.lock2) return 'safe';
   if (!state.lock3) return 'door';
   return 'done';
+}
+
+export function totalAttempts(state) {
+  return state.attempts.clock + state.attempts.safe + state.attempts.door;
+}
+
+export function formatClock(totalSeconds) {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }

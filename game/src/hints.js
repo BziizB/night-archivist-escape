@@ -21,7 +21,7 @@ export function recordAttempt(state, lock) {
   state.progressAt[lock] = Date.now();
 }
 export function markProgress(state, lock) {
-  state.progressAt[lock] = Date.now(); state.hintTier[lock] = 0; state.attempts[lock] = 0;
+  state.progressAt[lock] = Date.now(); state.hintTier[lock] = 0; state.hintRevealed[lock] = 0; state.attempts[lock] = 0;
 }
 export function currentHint(state) {
   const lock = activeLock(state);
@@ -34,3 +34,21 @@ export function currentHint(state) {
   if (state.hintTier[lock] < tier) { state.hintsUsed += tier - state.hintTier[lock]; state.hintTier[lock] = tier; }
   return { lock, text: HINTS[lock][state.hintTier[lock] - 1] };
 }
+export function hintTierOf(state, lock) {
+  return Math.max(state.hintTier[lock] || 0, state.hintRevealed[lock] || 0);
+}
+export function hintTextOf(state, lock) {
+  const tier = hintTierOf(state, lock);
+  return tier ? HINTS[lock][tier - 1] : '';
+}
+export function requestHint(state) {
+  const lock = activeLock(state);
+  if (lock === 'done') return null;
+  const shown = hintTierOf(state, lock);
+  if (shown >= 3) return { lock, tier: 3, text: HINTS[lock][2], capped: true };
+  const next = shown + 1;
+  state.hintRevealed[lock] = next;
+  state.hintsUsed += 1;
+  return { lock, tier: next, text: HINTS[lock][next - 1], capped: false };
+}
+export { HINTS };
